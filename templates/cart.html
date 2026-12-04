@@ -1,0 +1,50 @@
+{% extends 'index.html' %}
+
+{% block title %}
+Cart
+{% endblock %}
+
+{% block content %}
+
+<div class="para-cart">
+    <h1 id="h1-cart">Cart</h1>
+    <a href="/home" id="back_home" onclick="load()">Back to Home</a>
+    <form action="/clear_cart" method="POST">
+        <button type="submit" id="clear-cart"> Clear Cart </button>
+    </form>
+</div>
+
+<main class="cart-main">
+
+    {% for item in items %}
+        <div class="cart-item">
+            <img src="{{ url_for('static', filename=item.image) }}">
+            <h2>{{ item.name }}</h2>
+            <p>Price: ₹{{ item.price }}</p>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>Total: ₹{{ item.price * item.quantity }}</p>
+
+            <a href="{{ url_for('remove_item', coffee=item.name) }}">
+                <div class="remove"> <i class="fa-solid fa-trash-can"></i> Remove Item</div>
+            </a>
+        </div>
+
+
+    {% else %}
+        <img src= "{{url_for('static', filename='images/empty-cart-fly-cup.png')}}" alt="Your cart is empty" id="empty_cart">
+        <h2 id="para_empty"> Your cart is Empty</h2>
+    {% endfor %}
+
+
+    {% if items %}
+    <div id="Total">
+        <h2 id="grand_total">Grand Total: ₹{{ grand_total }}</h2>
+        <button id="pay" type="submit"> <i class="fa-solid fa-credit-card"></i>Click to pay </button>
+    </div>
+    {% endif %}
+
+</main>
+
+<div id="space"></div>
+
+{% endblock %}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+    <title>{% block title %} Palessi Premium Coffee{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <button id="menuBtn">☰</button>
+
+        <div class="center">
+            <h1>Palessi Coffee House</h1>
+            
+            <h4> - Premiumness in Every Sip</h4>
+        </div>
+
+        <div class="right">
+                <button id="shop-cart"> <i class="fa-brands fa-opencart"></i> </button>
+
+                <div id="loader">
+                    <div class="loading-box">
+                        <div class="spinner"></div>
+                        <p>Loading...</p>
+                    </div>
+                </div>   
+        </div>
+    </nav>
+
+    <aside id="menu">
+        <button id="closeBtn">X</button>
+        <a href="/home">Home</a>
+        <a href="#footer">About</a>
+        <a href="#footer">Contact</a>
+        <a href="#footer">Help</a>
+    </aside>
+
+    {% block content %} 
+    <div class="hero">
+        <img src="{{ url_for('static', filename='images/main hero.png') }}"
+         alt="Quiet Luxury" id="hero-img">
+    </div>
+
+
+
+    <main>
+        <div class="main-body">
+                <div class="first">
+                        <img src="{{ url_for('static', filename='images/cappacuino.png') }}" alt="Cappuccino">
+                        <h2 id="cappuccino"> Cappuccino </h2>
+                        <form action="/home" method="POST">
+                            <button class="cart" name="coffee" value="cappuccino" onclick="added()"> 🛒 Add to cart </button>
+                        </form>
+                </div>
+        
+
+            <div class="first">
+                <img src="{{ url_for('static', filename='images/espresso.png') }}" alt="Espresso">
+                <h2 id="Espresso"> Espresso  </h2>
+                <form action="/home" method="POST">
+                    <button class="cart" name="coffee" value="Espresso" onclick="added()"> 🛒 Add to cart </button>
+                </form >
+            </div>
+
+            <div class="first">
+                <img src="{{ url_for('static', filename='images/latte.png') }}" alt="Latte">
+                <h2 id="Latte"> Latte </h2>
+                <form action="/home" method="POST">
+                    <button class="cart" name="coffee" value="Latte" onclick="added()"> 🛒 Add to cart </button>
+                </form>
+            </div>
+
+            <div class="first">
+                <img src="{{ url_for('static', filename='images/americano.png') }}" alt="Americano">
+                <h2 id="Americano"> Americano </h2>
+                <form action="/home" method="POST">
+                    <button class="cart" name="coffee" value="Americano" onclick="added()"> 🛒 Add to cart </button>
+                </form>
+            </div>
+
+            <div class="first">
+                <img src="{{ url_for('static', filename='images/mocha.png') }}" alt="Mocha">
+                <h2 id="Mocha"> Mocha </h2>
+                <form action="/home" method="POST">
+                    <button class="cart" name="coffee" value="Mocha" onclick="added()"> 🛒 Add to cart </button>
+                </form>
+            </div>
+
+            <div class="first">
+                <img src="{{ url_for('static', filename='images/coldbrew.png') }}" alt="Cold Brew">
+                <h2 id="Cold Brew"> Cold Brew </h2>
+                <form action="/home" method="POST">
+                    <button class="cart" name="coffee" value="Cold Brew" onclick="added()"> 🛒 Add to cart </button>
+                </form>
+            </div>
+
+            <div class="first">
+                <img src="{{ url_for('static', filename='images/Caramel Macchiato.png') }}" alt="Caramel Macchiato">
+                <h2 id="Caramel Macchiato"> Caramel Macchiato </h2>
+                <form action="/home" method="POST">
+                    <button class="cart" name="coffee" value="Caramel Macchiato" onclick="added()"> 🛒 Add to cart </button>
+                </form>
+            </div>
+
+            <div class="first">
+                <img src="{{ url_for('static', filename='images/Flat White.png') }}" alt="Flat White">
+                <h2 id="Flat White"> Flat White </h2>
+                <form action="/home" method="POST">
+                    <button class="cart" name="coffee" value="Flat White" onclick="added()"> 🛒 Add to cart </button>
+                </form>
+            </div>
+
+            <div class="first">
+                <img src="{{ url_for('static', filename='images/Frappuccino.png') }}" alt="Frappuccino">
+                <h2 id="Frappuccino"> Frappuccino  </h2>
+                <form action="/home" method="POST">
+                    <button class="cart" name="coffee" value="Frappuccino" onclick="added()"> 🛒 Add to cart </button>
+                </form>
+            </div>
+
+            <div class="first">
+                <img src="{{ url_for('static', filename='images/vitnam.png') }}" alt="Veitnamese Coffee">
+                <h2 id="Veitnamese Coffee"> Veitnamese Coffee </h2>
+                <form action="/home" method="POST">
+                    <button class="cart" name="coffee" value="Veitnamese Coffee" onclick="added()"> 🛒 Add to cart </button>
+                </form>
+            </div>
+            </form>
+        </div>
+    </main>
+    
+    
+    <section class="special-section">
+    <h1>Today's Special</h1>
+    
+    <div class="special-container">
+
+        <div class="special-image">
+            <img src="{{ url_for('static', filename='images/special.png') }}"
+                 alt="Caramel Frappuccino">
+        </div>
+
+        <div class="special-details">
+            <h2>Caramel Frappuccino</h2>
+            <p>
+                A creamy blend of rich coffee, chilled milk
+                and ice, topped with delicious whipped cream.
+            </p>
+            <h3>Ingredients</h3>
+            <ul>
+                <li>Freshly Brewed Coffee</li>
+                <li>Chilled Milk</li>
+                <li>Ice Cubes</li>
+                <li>Caramel Syrup</li>
+                <li>Whipped Cream</li>
+            </ul>
+            <!-- <form action="/home" method="POST"></form>
+                <button class="special_cart" id="Frappuccino" name="coffee" value="Frappuccino" onclick="added()"> 🛒 Add to cart </button>
+            </form> -->
+
+            <form action="/home" method="POST">
+                <button class="cart" name="coffee" value="Frappuccino" onclick="added()"> 🛒 Add to cart </button>
+            </form>
+        </div>
+
+    </div>
+
+</section>
+
+
+    {% endblock %}
+
+
+
+<footer class="footer" id="footer">
+
+    <div class="back-top">
+        <a href="#">Back to Top ↑</a>
+    </div>
+
+    <div class="footer-container">
+
+        <div class="footer-column">
+            <h3>Get to Know Us</h3>
+            <a href="/about">About Us</a>
+            <a href="#">Our Story</a>
+            <a href="#">Our Coffee</a>
+            <a href="#">Careers</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Customer Service</h3>
+            <a href="/contact">Contact Us</a>
+            <a href="#">FAQs</a>
+            <a href="#">Feedback</a>
+            <a href="#">Help Center</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="/">Home</a>
+            <a href="/menu">Our Menu</a>
+            <a href="#">Today's Special</a>
+            <a href="#">Special Offers</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Connect With Us</h3>
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Email Us</a>
+        </div>
+
+    </div>
+
+    <div class="footer-brand">
+        <h2>BREW & BEAN</h2>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Brew & Bean. All Rights Reserved.</p>
+        <p>Made with ♥ for Coffee Lovers</p>
+    </div>
+
+</footer>
+
+
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
