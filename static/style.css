@@ -649,6 +649,11 @@ aside a{
         border-right: none;
     }
 
+    #empty_cart{
+        width: auto;
+        height: auto;
+    }
+
 }
 
 #space{
