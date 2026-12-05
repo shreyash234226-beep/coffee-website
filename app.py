@@ -57,6 +57,10 @@ products = {
 
 cart = []
 
+@app.route('/')
+def index():
+    return redirect('/home')
+
 @app.route('/home', methods = ['GET', 'POST'])
 def home():
     if request.method == 'POST':
