@@ -632,7 +632,7 @@ aside a{
     color: #D4AF77;
 }
 
-@media (max-width: 768px){
+@media (max-width: 980px){
     .cart-item{
         height: auto;
         display: flex;
@@ -648,12 +648,34 @@ aside a{
         padding-bottom: 20px;
         border-right: none;
     }
+}
 
-    #empty_cart{
-        width: 100px;
-        height: 100px;
+
+#empty_cart {
+    width: 350px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+
+@media (max-width: 768px) {
+    #empty_cart {
+        width: 280px;
     }
+}
 
+
+@media (max-width: 480px) {
+    #empty_cart {
+        width: 220px;
+    }
+}
+
+@media (max-width: 360px) {
+    #empty_cart {
+        width: 180px;
+    }
 }
 
 #space{
