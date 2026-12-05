@@ -650,8 +650,8 @@ aside a{
     }
 
     #empty_cart{
-        width: auto;
-        height: auto;
+        width: 100px;
+        height: 100px;
     }
 
 }
